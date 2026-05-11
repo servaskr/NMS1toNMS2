@@ -1,0 +1,84 @@
+﻿<UserControl x:Class="NMS.Controls.CurSeansAction"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:NMS.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="230" x:Name="CurSeansActionCont" Initialized="CurSeansActionCont_Initialized" GotFocus="CurSeansActionCont_GotFocus" LostFocus="CurSeansActionCont_LostFocus">
+    <Grid x:Name="GridSeans" LostFocus="GridSeans_LostFocus">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="BorderAccent" BorderBrush="Red">
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ToggleButton x:Name="Tog_SeansTime" Content="09:40" Click="Tog_SeansTime_Click" Background="WhiteSmoke" BorderThickness="0.4" Foreground="{StaticResource AppMenuBackGround}" FontSize="14"/>
+                <Button Grid.Column="1" x:Name="BT_NewClient" Click="BT_NewClient_Click" Grid.Row="0" Content=" + " BorderThickness="0.4" Background="WhiteSmoke" Foreground="{StaticResource AppMenuBackGround}" FontWeight="Bold" Width="50"/>
+                <ComboBox Grid.Row="1" Grid.ColumnSpan="2" x:Name="CB_ClientFind" KeyDown="CB_ClientFind_KeyDown" LostFocus="CB_ClientFind_LostFocus" DropDownOpened="CB_ClientFind_DropDownOpened" IsEditable="True" IsEnabled="False"/>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="2" x:Name="DG_Clients" LostFocus="DG_Clients_LostFocus" KeyUp="DG_Clients_KeyUp" FontSize="13" Foreground="{StaticResource AppMenuBackGround}" IsReadOnly="True" AutoGenerateColumns="False" Background="Transparent" BorderThickness="0" HorizontalGridLinesBrush="LightGray" VerticalGridLinesBrush="LightGray">
+            <DataGrid.Resources>
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="LightCoral"/>
+            </DataGrid.Resources>
+            <DataGrid.Columns>
+                
+                <DataGridTemplateColumn Header=" " CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Point}" Background="{Binding ColorHex}" ToolTip="Место в зале. Цветом окрашивается статус клиента." VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header=" " Width="*" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{Binding Cake}" MaxWidth="20"/>
+                                <Image Source="{Binding WasBuy}" MaxWidth="20"/>
+                                <TextBlock Text="{Binding ClientName}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+                <!--<DataGridTextColumn Header=" " Binding="{Binding ClientName}"/>-->
+                
+                <DataGridTemplateColumn Header=" " CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding VisitsCount}" Background="{Binding ColorVisits}" ToolTip="Количество посещений. Цветом выделяется посетитель с количеством посещений до 10 (включительно)" VerticalAlignment="Center" TextAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+            </DataGrid.Columns>
+
+            <DataGrid.RowDetailsTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding StatusName, StringFormat='Статус: {0}'}" Foreground="DarkGray"/>
+                        <Button x:Name="BT_ClientCard" Tag="{Binding ClientID}" Click="BT_ClientCard_Click" Foreground="DarkGray" Background="White" BorderThickness="0">
+                            <TextBlock Text="{Binding ClientNum, StringFormat='Карта №: {0}'}" Style="{StaticResource TBlock}"/>
+                        </Button>
+                    </StackPanel>
+                </DataTemplate>
+            </DataGrid.RowDetailsTemplate>
+        </DataGrid>
+
+    </Grid>
+</UserControl>

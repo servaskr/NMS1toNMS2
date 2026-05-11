@@ -1,0 +1,33 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:NMS.Styles"
+                    xmlns:Themes="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero2">
+					
+    <SolidColorBrush x:Key="AppMenuBackGround" Color="#ffdc3b21"/>
+
+    <Style x:Key="HB_Style" TargetType="{x:Type Button}">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Foreground" Value="{StaticResource ResourceKey=AppMenuBackGround}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Margin" Value="1"/>
+    </Style>
+
+    <Style x:Key="TBlock" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{StaticResource ResourceKey=AppForegroundCaption}"/>
+        <Setter Property="FontFamily" Value="/NMS;component/AgoraSansProMedium.ttf#PF Agora Sans Pro Medium"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Thin"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextTrimming" Value="WordEllipsis"/>
+    </Style>
+	
+    <Style x:Key="TB_StatusStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Foreground" Value="#FF8F1D0B"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+</ResourceDictionary>

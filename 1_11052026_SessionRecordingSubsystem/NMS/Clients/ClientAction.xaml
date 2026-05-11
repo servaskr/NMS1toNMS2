@@ -1,0 +1,147 @@
+﻿<Window x:Class="NMS.Clients.ClientAction"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NMS.Clients"
+        xmlns:xc="http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:MyCont="clr-namespace:NMS.Controls"
+        mc:Ignorable="d" Loaded="WinClientAct_Loaded" x:Name="Win_ClientAction"
+        Title="Информация о клиенте" MinWidth="400" SizeToContent="WidthAndHeight" WindowStyle="ToolWindow" Icon="/NMS;component/Images/flower.png" WindowStartupLocation="CenterScreen">
+    <Grid DataContext="{Binding}" x:Name="GridClient" Margin="3">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ToggleButton Grid.Column="1" Grid.Row="0" Content="Фото" BorderThickness="0" x:Name="Tg_Photo" Click="Tg_Photo_Click" VerticalAlignment="Bottom"/>
+        <Image Grid.Column="1" Grid.Row="0" x:Name="Img_Photo" Height="200" Visibility="Collapsed"/>
+
+        <StackPanel  Grid.Column="0" Grid.Row="1" Orientation="Horizontal">
+            <TextBlock Text="Ф.И.О. клиента: " Style="{StaticResource TBlock}" Background="Yellow"/>
+            <Button Style="{StaticResource BtStyle}" Background="LightGray" x:Name="BT_FindClient" Click="BT_FindClient_Click" Visibility="Collapsed">
+                <Image Source="/NMS;component/Images/_find.png" Height="20"/>
+            </Button>
+        </StackPanel>
+
+        <!--<ComboBox Grid.Column="1" Grid.Row="1" x:Name="CB_ClientName" Style="{StaticResource CB_Style}" SelectedValue="{Binding ClientName, Mode=TwoWay}" StaysOpenOnEdit="True" IsEditable="True"/>-->
+        <TextBox Grid.Column="1" Grid.Row="1" x:Name="TB_ClientName" Text="{Binding Path=ClientName, Mode=TwoWay}" Style="{StaticResource TBox}"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="2" Text="Телефон мобильный: " Style="{StaticResource TBlock}" Background="Yellow"/>
+        <TextBox Grid.Column="1" Grid.Row="2" x:Name="TB_TelMob" Text="{Binding Path=TelMob, Mode=TwoWay}" Style="{StaticResource TBox}" TextChanged="TB_TelMob_TextChanged"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="3" Text="Телефон домашний: " Style="{StaticResource TBlock}"/>
+        <TextBox Grid.Column="1" Grid.Row="3" x:Name="TB_TelHome" Text="{Binding Path=TelHome, Mode=TwoWay}" Style="{StaticResource TBox}"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="4" Text="Пол: " Style="{StaticResource TBlock}" Background="Yellow" HorizontalAlignment="Left"/>
+        <Border Grid.Column="1" Grid.Row="4" Padding="2" Margin="0,2,0,1" BorderThickness="0">
+            <StackPanel  Orientation="Horizontal">
+                <RadioButton Content="Мужчина" Margin="10,0,0,0" x:Name="RB_SexMen" Foreground="{StaticResource AppMenuBackGround}"/>
+                <RadioButton Content="Женщина"  Margin="10,0,0,0" x:Name="RB_SexWomen" Foreground="{StaticResource AppMenuBackGround}"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Column="0" Grid.Row="5" Text="Дата рождения: " Style="{StaticResource TBlock}" Background="Yellow" HorizontalAlignment="Left"/>
+        <StackPanel Grid.Column="1" Grid.Row="5" Orientation="Horizontal" x:Name="PanelDBirth" Margin="0,1.8,0.2,1.8" HorizontalAlignment="Right" Width="259">
+            <!--<xc:MaskedTextBox Width="100" TextAlignment="Center" x:Name="TB_DBirth" Style="{StaticResource TBMaskDate}" Text="{Binding DTBirth, StringFormat=dd.MM.yyyy, Mode=TwoWay}"/>-->
+            <MyCont:DateTextBox Width="100" x:Name="TB_DBirth"/>
+            <TextBlock Text=" (дд.мм.гггг)" VerticalAlignment="Center" Foreground="Gray"/>
+        </StackPanel>
+
+        <Border Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="2" Background="LightGray">
+            <TextBlock Text=" Адрес" Style="{StaticResource TBlock}" Foreground="{StaticResource AppMenuBackGround}" FontSize="10" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+        </Border>
+        
+
+        <TextBlock Grid.Column="0" Grid.Row="7" Text="Город (село):" Style="{StaticResource TBlock}"/>
+        <ComboBox Grid.Column="1" Grid.Row="7" x:Name="CB_City" SelectedValue="{Binding Path=City, Mode=TwoWay}" Style="{StaticResource CB_Style}" StaysOpenOnEdit="True" IsEditable="True"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="8" Text="Район:" Style="{StaticResource TBlock}" Visibility="Collapsed"/>
+        <TextBox Grid.Column="1" Grid.Row="8" x:Name="TB_District" Text="{Binding Path=District, Mode=TwoWay}" Visibility="Collapsed"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="9" Text="Улица:" Style="{StaticResource TBlock}"/>
+        <ComboBox Grid.Column="1" Grid.Row="9" x:Name="CB_Street" Style="{StaticResource CB_Style}" SelectedValue="{Binding Street, Mode=TwoWay}" StaysOpenOnEdit="True" IsEditable="True"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="10" Text="Дом, квартира:" Style="{StaticResource TBlock}"/>
+        <StackPanel Grid.Column="1" Grid.Row="10" Orientation="Horizontal">
+            <TextBox Width="80" x:Name="TB_Home" Text="{Binding Path=Home, Mode=TwoWay}" Style="{StaticResource TBox}"/>
+            <TextBox Width="80" Margin="5,0,0,0" x:Name="TB_Kv" Text="{Binding Path=Kv, Mode=TwoWay}" Style="{StaticResource TBox}"/>
+        </StackPanel>
+
+        <TextBlock Grid.Column="0" Grid.Row="11" Text="Место работы: " Style="{StaticResource TBlock}" />
+        <TextBox Grid.Column="1" Grid.Row="11" x:Name="TB_Worked" Text="{Binding Worked, Mode=TwoWay}" Style="{StaticResource TBox}"/>
+
+        <Border Grid.Column="0" Grid.Row="12" Grid.ColumnSpan="2" Background="LightGray">
+            <TextBlock Text=" Прочее" Style="{StaticResource TBlock}" Foreground="{StaticResource AppMenuBackGround}" FontSize="10" HorizontalAlignment="Left"/>
+        </Border>
+
+        <TextBlock Grid.Column="0" Grid.Row="13" Text="E-mail:" Style="{StaticResource TBlock}"/>
+        <TextBox Grid.Column="1" Grid.Row="13" Text="{Binding eMail, Mode=TwoWay}" Style="{StaticResource TBox}" x:Name="TB_eMail"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="14" Text="Откуда узнали:" Style="{StaticResource TBlock}" Background="Yellow" HorizontalAlignment="Left"/>
+        <ComboBox Grid.Column="1" Grid.Row="14" SelectedValue="{Binding Path=Know, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Value" x:Name="CB_Know" Style="{StaticResource CB_Style}" SelectionChanged="CB_Know_SelectionChanged" />
+
+        <TextBlock Grid.Column="0" Grid.Row="15" Text="Кто пригласил:" x:Name="CapInviteName" Style="{StaticResource TBlock}" Visibility="Collapsed"/>
+        <ComboBox Grid.Column="1" Grid.Row="15" x:Name="CB_InviteName" Visibility="Collapsed" IsEditable="True"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="16" Text="Специалист: " Style="{StaticResource TBlock}" x:Name="TB_InviteUser_Cap" />
+        <ComboBox Grid.Column="1" Grid.Row="16" Style="{StaticResource CB_Style}" x:Name="CB_ListInviteUsers" DisplayMemberPath="FIO" SelectedValuePath="UserID" SelectedValue="{Binding Path=InviteUserID, Mode=TwoWay}" ItemsSource="{Binding}"/>
+        
+        <TextBlock Grid.Column="0" Grid.Row="17" Text="Дата регистрации:" Style="{StaticResource TBlock}"/>
+        <TextBlock Grid.Column="1" Grid.Row="17" Style="{StaticResource TBlock}"/>
+
+        <Grid Grid.Column="0" Grid.Row="18" Grid.ColumnSpan="2" x:Name="GridPlanInfo" Visibility="Collapsed" DataContext="{Binding}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Column="0" Grid.Row="1" Text="Дата и время сеанса: " Style="{StaticResource TBlock}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Style="{StaticResource TBlock}" x:Name="TB_DTPlan" FontSize="14" FontWeight="Bold"/>
+
+            <TextBlock Grid.Column="0" Grid.Row="2" Text="Место: " Style="{StaticResource TBlock}" Visibility="Collapsed"/>
+            <TextBox Grid.Column="1" Grid.Row="2" Width="50" HorizontalAlignment="Left" x:Name="TB_Point" Text="{Binding Point}" Visibility="Collapsed"/>
+
+            <Button Grid.Column="1" Grid.Row="3" Content="Отменить визит" Foreground="Gray" VerticalAlignment="Center" Style="{StaticResource HB_Cancel_Style}" x:Name="HB_DelVisit" Visibility="Collapsed"/>
+        </Grid>
+
+        <TextBlock Grid.Column="0" Grid.Row="19" Grid.ColumnSpan="2" x:Name="TB_Status" Style="{StaticResource TB_StatusStyle}" Text=" "/>
+
+        <Button Grid.Column="0" Grid.Row="20" Content="Отмена" Style="{StaticResource HB_Cancel_Style}" x:Name="HB_Cancel" Click="HB_Cancel_Click" VerticalAlignment="Bottom"/>
+        <StackPanel Grid.Column="1" Grid.Row="20" >
+            <Button Content="Сохранить и добавить доп.информацию" ToolTip="добавление симптомов и ограничений" Style="{StaticResource HB_OK_Style}" x:Name="HB_SaveAddSimp" Click="HB_SaveAddSimp_Click" Foreground="Yellow" FontWeight="Normal"/>
+            <Button Content="Сохранить и открыть карту" Style="{StaticResource HB_OK_Style}" x:Name="HB_SavePrintCard" Click="HB_SavePrintCard_Click" Foreground="Yellow" FontWeight="Normal"/>
+            <Button Content="Сохранить и закрыть" Style="{StaticResource HB_OK_Style}" x:Name="HB_OK" Click="HB_OK_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

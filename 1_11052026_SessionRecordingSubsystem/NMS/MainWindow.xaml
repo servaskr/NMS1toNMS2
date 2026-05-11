@@ -1,0 +1,602 @@
+﻿<Window xmlns:MainMenu="clr-namespace:NMS.NMSParts.MainMenu"  xmlns:Controls="clr-namespace:NMS.Controls"  x:Class="NMS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:tool="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"
+        xmlns:local="clr-namespace:NMS"
+        mc:Ignorable="d" Loaded="Window_Loaded"
+        xmlns:MyCont="clr-namespace:NMS.Controls" KeyDown="Window_KeyDown"
+        Title="NovuMedicalSystem" Height="700" Width="1000" WindowStartupLocation="CenterScreen" Icon="Images/flower.png" Closing="Window_Closing" SnapsToDevicePixels="True">
+
+    <Grid Background="WhiteSmoke" x:Name="MainGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="22"/>
+            </Grid.ColumnDefinitions>
+        </Grid>
+
+        <TabControl Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{StaticResource AppMenuBackGround}" x:Name="MainTab">
+            <!-- ГЛАВНАЯ -->
+            <TabItem x:Name="TI_Main">
+                <TabItem.Header>
+                    <StackPanel ToolTip="Главная панель">
+                        <Image Source="Images/flower.png" MaxHeight="40" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" x:Name="GridUserEnter" Margin="5" Background="White" HorizontalAlignment="Stretch" Visibility="Visible">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="5" x:Name="TB_AuthorizationBoxTitle" Text="Для входа необходима авторизация" Style="{StaticResource TBlock}" Foreground="DimGray" HorizontalAlignment="Center" FontWeight="Bold" Margin="3"/>
+                        <TextBlock Grid.Column="0" Grid.Row="1" Text="  Логин: " Style="{StaticResource TBlock}"/>
+                        
+                        <!--<ComboBox Grid.Column="1" Grid.Row="1" Style="{StaticResource CB_Style}" BorderBrush="LightGray" BorderThickness="0.6" Width="120" x:Name="TB_Login" Background="White" IsEditable="True" KeyUp="TB_Login_KeyUp"/>-->
+                        <Border Grid.Column="1" Grid.Row="1" x:Name="TB_Login_Border" BorderBrush="LightGray" BorderThickness="1">
+                            <ComboBox Width="120" x:Name="TB_Login" BorderThickness="0" IsEditable="True" KeyUp="TB_Login_KeyUp"/>
+                        </Border>
+
+                        <TextBlock Grid.Column="2" Grid.Row="1" Text="  Пароль: " Style="{StaticResource TBlock}" />
+                        <!--<PasswordBox Grid.Column="3" Grid.Row="1" Width="120" x:Name="PB_Pass" BorderBrush="Gray" BorderThickness="0.6" Foreground="{StaticResource AppMenuBackGround}" KeyUp="PB_Pass_KeyUp"/>-->
+                        <Border Grid.Column="3" Grid.Row="1" x:Name="PB_Pass_Border" BorderBrush="LightGray" BorderThickness="1">
+                            <StackPanel Orientation="Horizontal">
+                                <PasswordBox Width="104" x:Name="PB_Pass" BorderThickness="0" VerticalContentAlignment="Center" Foreground="{StaticResource AppMenuBackGround}" KeyUp="PB_Pass_KeyUp"/>
+                                <TextBox Width="104" x:Name="TB_Pass" BorderThickness="0" VerticalContentAlignment="Center" Foreground="{StaticResource AppMenuBackGround}" KeyUp="PB_Pass_KeyUp" Visibility="Collapsed"/>
+                                <!--<CheckBox x:Name="ShowPasswordCharsCheckBox" VerticalAlignment="Center" Checked="ShowPasswordCharsCheckBox_Checked" Unchecked="ShowPasswordCharsCheckBox_Unchecked"/>-->
+                                <Button Width="16" x:Name="BT_ShowPass" Height="20" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" Click="BT_ShowPass_Click">
+                                    <StackPanel>
+                                        <Image x:Name="Img_ShowPass" Source="Images/eye.png"/>
+                                        <Image x:Name="Img_UnShowPass" Source="Images/eye_slash.png" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Button Grid.Column="4" Grid.Row="1" Content="  Вход  " Style="{StaticResource BtStyle}" BorderThickness="0" x:Name="BT_UserEnter" Click="BT_UserEnter_Click"/>
+
+                        <Image Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="6" Source="Images/система 5_95_2023_II.jpg" Stretch="None" />
+                    </Grid>
+
+                    <Grid Grid.Row="0" x:Name="GridUserFunc" Visibility="Collapsed" >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <MainMenu:MainMenuPart Grid.Row="0" x:Name="Main_Manu_Parts"/>
+
+                        <TextBlock Grid.Row="1" Text="Информационная панель" Background="LightGray" TextAlignment="Center" Style="{StaticResource TBlock}" FontSize="15"/>
+
+                        <ScrollViewer Grid.Row="2" Grid.Column="0" Margin="3,2,3,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="PanelUserFunc">
+
+                                <Expander BorderThickness="0,1,0,0" BorderBrush="{StaticResource AppMenuBackGround}" Foreground="{StaticResource AppForegroundCaption}" x:Name="ExpClientsForCalls" Background="WhiteSmoke" Expanded="ExpClientsForCalls_Expanded" Tag="1">
+                                    <Expander.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Звонки клиентам" Style="{StaticResource TBlock}" FontSize="14" />
+                                            <TextBlock Text="" x:Name="TB_CallsCount" Margin="3,0,0,0" FontSize="14" Style="{StaticResource TBlock}" Foreground="{StaticResource AppMenuBackGround}"/>
+                                        </StackPanel>
+                                    </Expander.Header>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <DataGrid Grid.Row="1" Style="{StaticResource DG_Style}" AutoGenerateColumns="False" MouseDoubleClick="DG_ForCalls_MouseDoubleClick" x:Name="DG_ForCalls" IsReadOnly="True" MinHeight="100" MaxHeight="300">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}"/>
+
+                                                <DataGridTextColumn Width="*" x:Name="col_kt_name" Binding="{Binding KtKaName}">
+                                                    <!--ПРОДАВЕЦ-->
+                                                    <DataGridTextColumn.Header>
+                                                        <StackPanel Width="{Binding ElementName=col_kt_name, Path=Width}">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="Продавец" VerticalAlignment="Center"/>
+                                                                <Button Content=" X " x:Name="BT_CallsKaNameClear" Click="BT_CallsKaNameClear_Click" Visibility="Hidden" Style="{StaticResource HB_Cancel_Style}" Margin="4,0,0,0" Foreground="LightGray"/>
+                                                            </StackPanel>
+                                                            <ComboBox x:Name="CB_CallsKaNameFilter" Style="{StaticResource CB_Style}" SelectionChanged="CB_CallsKaNameFilter_SelectionChanged" BorderThickness="0"/>
+                                                        </StackPanel>
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
+
+                                                <DataGridTextColumn Header="Дата покупки" Binding="{Binding DTAllPaid, StringFormat=dd.MM.yyyy}" />
+
+                                                <DataGridTextColumn Width="100" x:Name="col_period" Binding="{Binding Period}">
+                                                    <!--ПЕРИОД-->
+                                                    <DataGridTextColumn.Header>
+                                                        <StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="Период" VerticalAlignment="Center"/>
+                                                                <Button Content=" X " x:Name="BT_CallsPeriodClear" Click="BT_CallsPeriodClear_Click" Visibility="Hidden" Style="{StaticResource HB_Cancel_Style}" Margin="4,0,0,0" Foreground="LightGray"/>
+                                                            </StackPanel>
+                                                            <ComboBox x:Name="CB_CallsPeriodFilter" Style="{StaticResource CB_Style}" SelectionChanged="CB_CallsPeriodFilter_SelectionChanged" BorderThickness="0" Width="{Binding ElementName=col_period, Path=Width}"/>
+                                                        </StackPanel>
+                                                    </DataGridTextColumn.Header>
+                                                </DataGridTextColumn>
+
+                                            </DataGrid.Columns>
+
+                                            <DataGrid.RowDetailsTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderThickness="0,0,0,1" Background="WhiteSmoke">
+                                                        <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Tels, StringFormat='Контакты: {0}'}" Style="{StaticResource TBlock}" FontSize="14"/>
+                                                            <Button Tag="{Binding ClientID}" Margin="10,0,0,0" x:Name="BT_ClientJournal" Click="BT_ClientJournal_Click" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Журнал клиента">
+                                                                <Image Source="Images/Literature-25.png" />
+                                                            </Button>
+                                                            <Button Tag="{Binding ClientID}" Margin="10,0,0,0" x:Name="BT_CallResult" Click="BT_CallResult_Click" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Результат звонка">
+                                                                <Image Source="Images/icons8_calls_25.png" />
+                                                            </Button>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGrid.RowDetailsTemplate>
+                                        </DataGrid>
+
+                                    </Grid>
+                                </Expander>
+
+                                <Expander BorderThickness="0,1,0,0" BorderBrush="{StaticResource AppMenuBackGround}" Foreground="{StaticResource AppForegroundCaption}" x:Name="ExpDeptSales" Background="WhiteSmoke" Expanded="ExpDeptSales_Expanded" Tag="2">
+                                    <Expander.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Незавершенные сделки" Style="{StaticResource TBlock}" FontSize="14"/>
+                                            <TextBlock Text="" x:Name="TB_DeptCount" Margin="3,0,0,0" FontSize="14" Style="{StaticResource TBlock}" Foreground="{StaticResource AppMenuBackGround}"/>
+                                        </StackPanel>
+                                    </Expander.Header>
+
+                                    <Grid Background="White" Margin="0,0,0,5">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                                            <TextBlock Text="Поиск по ФИО: " Style="{StaticResource TBlock}"/>
+                                            <TextBox Width="180" Style="{StaticResource TBox}" x:Name="TB_FindDeptFIO" KeyUp="TB_FindDeptFIO_KeyUp" Background="Transparent"/>
+                                            <Button Content=" x " BorderThickness="0" Background="LightGray" Margin="-8,0,0,0" VerticalAlignment="Center" x:Name="BT_FindDeptFIOClear" Click="BT_FindDeptFIOClear_Click" Foreground="DimGray" Visibility="Collapsed"/>
+
+                                            <Button Margin="80,0,0,0" Content=" Добавить продажу " BorderThickness="0" Style="{StaticResource BtStyle}" x:Name="BT_UserAddProd" Click="BT_UserAddProd_Click"/>
+                                        </StackPanel>
+
+                                        <DataGrid Grid.Row="1" Background="Transparent" BorderThickness="0" Style="{StaticResource DG_Style}" MinHeight="100" MaxHeight="300" IsReadOnly="True" x:Name="DG_DeptList">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Width="*" Header="ФИО" Binding="{Binding ClientName}"/>
+                                                <DataGridTextColumn Header="Дата оплаты по графику" Binding="{Binding DTPlan, StringFormat=dd.MM.yyyy}"/>
+                                                <DataGridTextColumn Header="Продукт" Binding="{Binding ProdName}"/>
+                                                <DataGridTextColumn Header="Кол-во" Binding="{Binding ProdCount, StringFormat=N0}"/>
+                                                <DataGridTextColumn Header="Цена" Binding="{Binding ProdPrice, StringFormat=N2}"/>
+                                                <DataGridTextColumn Header="Сумма" Binding="{Binding ToPay, StringFormat=N2}"/>
+                                                <DataGridTextColumn Header="Оплачено" Binding="{Binding Paid, StringFormat=N2}"/>
+                                                <DataGridTextColumn Header="Долг" Binding="{Binding Dept, StringFormat=N2}"/>
+                                                <DataGridTemplateColumn >
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button Content=" Добавить оплату " BorderThickness="0" Background="Transparent" Foreground="{StaticResource AppForegroundCaption}" Tag="{Binding NID}" x:Name="BT_AddPayDept" Click="BT_AddPayDept_Click"/>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                            </DataGrid.Columns>
+
+                                            <DataGrid.RowDetailsTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderThickness="0,0,0,1" Background="WhiteSmoke">
+                                                        <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
+                                                            <Button Tag="{Binding OperID}" Margin="10,0,0,0" x:Name="BT_JournalOpen" Click="BT_JournalOpen_Click" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Журнал клиента">
+                                                                <Image Source="Images/Literature-25.png" />
+                                                            </Button>
+                                                            <Button Tag="{Binding OperID}" Margin="10,0,0,0" x:Name="BT_SaleOpen" Click="BT_SaleOpen_Click" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Продажа открыть">
+                                                                <Image Source="Images/Sales Performance-25.png" />
+                                                            </Button>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGrid.RowDetailsTemplate>
+
+                                        </DataGrid>
+                                    </Grid>
+                                </Expander>
+
+                                <Expander BorderThickness="0,1,0,0" BorderBrush="{StaticResource AppMenuBackGround}" Foreground="{StaticResource AppForegroundCaption}" x:Name="ExpDeptUnclosedSales" Background="WhiteSmoke" Expanded="ExpDeptUnclosedSales_Expanded" Tag="3">
+                                    <Expander.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Незакрытые сделки (без серийного номера)" Style="{StaticResource TBlock}" FontSize="14"/>
+                                            <TextBlock Text="" x:Name="TB_DeptUnclosedCount" Margin="3,0,0,0" FontSize="14" Style="{StaticResource TBlock}" Foreground="{StaticResource AppMenuBackGround}"/>
+                                        </StackPanel>
+                                    </Expander.Header>
+
+                                    <Grid Background="White" Margin="0,0,0,5">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                                            <TextBlock Text="Поиск по ФИО: " Style="{StaticResource TBlock}"/>
+                                            <TextBox Width="180" Style="{StaticResource TBox}" x:Name="TB_FindDeptUnclosedFIO" KeyUp="TB_FindDeptUnclosedFIO_KeyUp" Background="Transparent"/>
+                                            <Button Content=" x " BorderThickness="0" Background="LightGray" Margin="-8,0,0,0" VerticalAlignment="Center" x:Name="BT_FindDeptUnclosedFIOClear" Click="BT_FindDeptUnclosedFIOClear_Click" Foreground="DimGray" Visibility="Collapsed"/>
+
+                                            <Button Margin="80,0,0,0" Content=" Добавить продажу " BorderThickness="0" Style="{StaticResource BtStyle}" x:Name="BT_UserAddProd2" Click="BT_UserAddProd2_Click"/>
+                                        </StackPanel>
+
+                                        <DataGrid Grid.Row="1" x:Name="DG_DeptUnclosedList" Background="Transparent" BorderThickness="0" Style="{StaticResource DG_Style}" MinHeight="100" MaxHeight="300" IsReadOnly="True">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Width="*" Header="ФИО" Binding="{Binding ClientName}"/>
+                                                <DataGridTextColumn Header="Дата док-та" Binding="{Binding DocDate, StringFormat=dd.MM.yyyy}"/>
+                                                <DataGridTextColumn Header="Номер" Binding="{Binding DocNumber}"/>
+                                                <DataGridTextColumn Header="Продукт" Binding="{Binding ProdName}"/>
+                                                <DataGridTextColumn Header="Кол-во" Binding="{Binding ProdCount, StringFormat=N0}"/>
+                                                <DataGridTextColumn Header="Цена" Binding="{Binding ProdPrice, StringFormat=N2}"/>
+                                                <DataGridTextColumn Header="Сумма" Binding="{Binding ToPay, StringFormat=N2}"/>
+                                                <DataGridTextColumn Header="Оплачено" Binding="{Binding Paid, StringFormat=N2}"/>
+                                                <DataGridTextColumn Header="Прошло дней" Binding="{Binding DiffDaysSale, StringFormat='{}{0:#}'}">
+                                                    <DataGridTextColumn.HeaderStyle>
+                                                        <Style TargetType="DataGridColumnHeader">
+                                                            <Setter Property="TextBlock.FontWeight" Value="Bold"/>
+                                                        </Style>
+                                                    </DataGridTextColumn.HeaderStyle>
+                                                    <DataGridTextColumn.CellStyle>
+                                                        <Style TargetType="DataGridCell">
+                                                            <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+                                                        </Style>
+                                                    </DataGridTextColumn.CellStyle>
+                                                </DataGridTextColumn>
+                                                <DataGridTemplateColumn MinWidth="100">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button Content=" Добавить SN " BorderThickness="0" Background="Transparent" Tag="{Binding NID}" x:Name="BT_AddSNDeptUnclosed" Click="BT_AddSNDeptUnclosed_Click">
+                                                                <Button.Style>
+                                                                    <Style TargetType="Button">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsAlarming}" Value="true">
+                                                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                                                <Setter Property="Foreground" Value="{StaticResource AppMenuBackGround}"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding IsAlarming}" Value="false">
+                                                                                <Setter Property="FontWeight" Value="Normal"/>
+                                                                                <Setter Property="Foreground" Value="{StaticResource AppForegroundCaption}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Button.Style>
+                                                            </Button>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                            </DataGrid.Columns>
+
+                                            <DataGrid.RowStyle>
+                                                <Style TargetType="DataGridRow">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsAlarming}" Value="true">
+                                                            <Setter Property="Background" Value="MistyRose"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </DataGrid.RowStyle>
+
+                                            <DataGrid.RowDetailsTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderThickness="0,0,0,1" Background="WhiteSmoke">
+                                                        <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
+                                                            <Button Tag="{Binding OperID}" Margin="10,0,0,0" x:Name="BT_JournalOpen" Click="BT_JournalOpen_Click" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Журнал клиента">
+                                                                <Image Source="Images/Literature-25.png" />
+                                                            </Button>
+                                                            <Button Tag="{Binding OperID}" Margin="10,0,0,0" x:Name="BT_SaleOpen" Click="BT_SaleOpen_Click" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Продажа открыть">
+                                                                <Image Source="Images/Sales Performance-25.png" />
+                                                            </Button>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGrid.RowDetailsTemplate>
+
+                                        </DataGrid>
+                                    </Grid>
+                                </Expander>
+
+                                <Expander BorderThickness="0,1,0,0" BorderBrush="{StaticResource AppMenuBackGround}" x:Name="ExpActs" Background="WhiteSmoke" Expanded="ExpActs_Expanded" Tag="4">
+                                    <Expander.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Оборудование к выдаче (отправке)" Style="{StaticResource TBlock}" FontSize="14"/>
+                                            <TextBlock Text="" x:Name="TB_ActualActsCount" Margin="3,0,0,0" FontSize="14" Style="{StaticResource TBlock}" Foreground="{StaticResource AppMenuBackGround}"/>
+                                        </StackPanel>
+                                    </Expander.Header>
+                                    <Grid Background="White" Margin="0,0,0,5">
+                                        <DataGrid x:Name="DG_ActActuals" Style="{StaticResource DG_Style}" IsReadOnly="True" MinHeight="100" MaxHeight="300">
+                                            <DataGrid.Resources>
+                                                <Style x:Key="bt" TargetType="Button">
+                                                    <Setter Property="BorderThickness" Value="0"/>
+                                                    <Setter Property="Background" Value="Transparent"/>
+                                                    <Setter Property="Content" Value=""/>
+                                                    <Setter Property="Foreground" Value="{StaticResource AppMenuBackGround}"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                    <Setter Property="Margin" Value="5,0,5,0"/>
+                                                </Style>
+
+                                                <Style x:Key="StyleForStatus" TargetType="Button" BasedOn="{StaticResource bt}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding StatusID}" Value="1">
+                                                            <Setter Property="Content" Value="Отправлено из ДЦ"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding StatusID}" Value="5">
+                                                            <Setter Property="Content" Value="Получено в ДЦ"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding StatusID}" Value="6">
+                                                            <Setter Property="Content" Value="Выдано клиенту"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </DataGrid.Resources>
+
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="№ Акта" Binding="{Binding ActID}"/>
+                                                <DataGridTextColumn Header="Продукт" Binding="{Binding ProdName}"/>
+                                                <DataGridTextColumn Header="Серийный №" Binding="{Binding SN}"/>
+                                                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
+                                                <DataGridTextColumn Header="Отправлено в ДЦ" Binding="{Binding DTStatus, StringFormat=dd.MM.yyyy}"/>
+                                                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}"/>
+                                                
+                                                <DataGridTemplateColumn Header="Установить">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Button x:Name="BT_SetStatus" Click="BT_SetStatus_Click" Style="{StaticResource StyleForStatus}" Tag="{Binding ActID}"/>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                                
+                                                <!--<DataGridTextColumn Header="Отправил в ремонт" Binding="{Binding FIO}" Width="*"/>-->
+                                                <DataGridTextColumn Header="Оформил акт" Binding="{Binding FIO}" Width="*"/>
+                                                
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </Expander>
+
+                                <Expander BorderThickness="0,1,0,1" BorderBrush="{StaticResource AppMenuBackGround}" x:Name="ExpUserTests" Background="WhiteSmoke" Expanded="ExpUserTests_Expanded" Tag="5">
+                                    <Expander.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Мои тесты" Style="{StaticResource TBlock}" FontSize="14"/>
+                                            <Button Margin="10,0,0,0" MinWidth="200" BorderThickness="0" Content="" Style="{StaticResource BtStyle}" FontWeight="Normal" x:Name="BT_OpenTest" Click="BT_OpenTest_Click"/>
+                                        </StackPanel>
+                                    </Expander.Header>
+                                    <Grid Background="White" Margin="0,0,0,5">
+                                        <DataGrid Grid.Column="2" Grid.Row="3" MinHeight="100" MaxHeight="300" Background="Transparent" BorderThickness="0" Style="{StaticResource DG_Style}" IsReadOnly="True" x:Name="DG_Tests">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Width="*" Header="Название теста" Binding="{Binding AnkInfo}"/>
+                                                <DataGridTextColumn Header="Дата, время" Binding="{Binding EndTime, StringFormat=dd.MM.yyyy hh:mm}" Width="120"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </Expander>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                    </Grid>
+
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <Grid x:Name="gridBanner" Grid.Row="2" MaxHeight="80" MaxWidth="{Binding Path=ActualWidth, ElementName=MainGrid}" Height="Auto" HorizontalAlignment="Center" Visibility="Collapsed">
+            <StackPanel x:Name="SP_Banner" Height="Auto" Orientation="Vertical">
+                <Grid x:Name="Grid_BannerClientsForCalls" Background="Yellow" Width="{Binding Path=ActualWidth, ElementName=MainGrid}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="8*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="2"/>
+                    </Grid.RowDefinitions>
+                    <Border BorderThickness="1">
+                        <Border.BorderBrush>
+                            <SolidColorBrush Color="#FFDC3B21"/>
+                        </Border.BorderBrush>
+                        <TextBlock x:Name="TB_BannerClientsForCalls" Grid.Column="0" Grid.Row="0" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic">
+                            <TextBlock.Inlines>
+                                <Run Text="Внимание! Есть "/>
+                                <Run FontWeight="Bold" Text="необработанные звонки"/>
+                                <Run Text=" ! В количестве "/>
+                                <Run x:Name="R_AmountCalls_TB_BannerClientsForCalls" FontWeight="Bold" Text="0"/>
+                                <Run Text=" шт."/>
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                    </Border>
+                    <Button x:Name="Button_GoToCalls" Grid.Column="1" Grid.Row="0" Height="Auto" Content="перейти" Background="LawnGreen" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_GoToCalls_Click"/>
+                    <Button Grid.Column="2" Grid.Row="0" Height="Auto" Content="напомнить" Background="Pink" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_RemindLater_Click"/>
+                    <Grid Grid.Column="0" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="1" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="2" Grid.Row="1" Height="2" Background="White"/>
+                </Grid>
+                <Grid x:Name="Grid_BannerDeptSales" Background="Yellow" Width="{Binding Path=ActualWidth, ElementName=MainGrid}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="8*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="2"/>
+                    </Grid.RowDefinitions>
+                    <Border BorderThickness="1">
+                        <Border.BorderBrush>
+                            <SolidColorBrush Color="#FFDC3B21"/>
+                        </Border.BorderBrush>
+                        <TextBlock x:Name="TB_BannerDeptSales" Grid.Column="0" Grid.Row="0" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic">
+                            <TextBlock.Inlines>
+                                <Run Text="Внимание! Есть "/>
+                                <Run FontWeight="Bold" Text="незавершенные сделки"/>
+                                <Run Text=" ! В количестве "/>
+                                <Run x:Name="R_AmountSales_TB_BannerDeptSales" FontWeight="Bold" Text="0"/>
+                                <Run Text=" шт."/>
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                    </Border>
+                    <Button x:Name="Button_GoToSales" Grid.Column="1" Grid.Row="0" Height="Auto" Content="перейти" Background="LawnGreen" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_GoToSales_Click"/>
+                    <Button Grid.Column="2" Grid.Row="0" Height="Auto" Content="напомнить" Background="Pink" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_RemindLater_Click"/>
+                    <Grid Grid.Column="0" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="1" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="2" Grid.Row="1" Height="2" Background="White"/>
+                </Grid>
+                <Grid x:Name="Grid_BannerDeptUnclosedSales" Background="Yellow" Width="{Binding Path=ActualWidth, ElementName=MainGrid}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="8*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="2"/>
+                    </Grid.RowDefinitions>
+                    <Border BorderThickness="1">
+                        <Border.BorderBrush>
+                            <SolidColorBrush Color="#FFDC3B21"/>
+                        </Border.BorderBrush>
+                        <TextBlock x:Name="TB_BannerDeptUnclosedSales" Grid.Column="0" Grid.Row="0" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic">
+                            <TextBlock.Inlines>
+                                <Run Text="Внимание! Есть "/>
+                                <Run FontWeight="Bold" Foreground="Red" Text="незакрытые сделки (без серийного номера)" x:Name="R_MainText_TB_BannerDeptUnclosedSales"/>
+                                <Run Text=" ! В количестве "/>
+                                <Run x:Name="R_AmountSales_TB_BannerDeptUnclosedSales" FontWeight="Bold" Text="0"/>
+                                <Run Text=" шт."/>
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                    </Border>
+                    <Button x:Name="Button_GoToUnclosedSales" Grid.Column="1" Grid.Row="0" Height="Auto" Content="перейти" Background="LawnGreen" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_GoToUnclosedSales_Click"/>
+                    <Button Grid.Column="2" Grid.Row="0" Height="Auto" Content="напомнить" Background="Pink" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_RemindLater_Click"/>
+                    <Grid Grid.Column="0" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="1" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="2" Grid.Row="1" Height="2" Background="White"/>
+                </Grid>
+                <Grid x:Name="Grid_BannerActs" Background="Yellow" Width="{Binding Path=ActualWidth, ElementName=MainGrid}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="8*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="2"/>
+                    </Grid.RowDefinitions>
+                    <Border BorderThickness="1">
+                        <Border.BorderBrush>
+                            <SolidColorBrush Color="#FFDC3B21"/>
+                        </Border.BorderBrush>
+                        <TextBlock x:Name="TB_BannerActs" Grid.Column="0" Grid.Row="0" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic">
+                            <TextBlock.Inlines>
+                                <Run Text="Внимание! Есть "/>
+                                <Run FontWeight="Bold" Text="оборудование к выдаче"/>
+                                <Run Text=" ! В количестве "/>
+                                <Run x:Name="R_AmountActs_TB_BannerActs" FontWeight="Bold" Text="0"/>
+                                <Run Text=" шт."/>
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                    </Border>
+                    <Button x:Name="Button_GoToActs" Grid.Column="1" Grid.Row="0" Height="Auto" Content="перейти" Background="LawnGreen" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_GoToActs_Click"/>
+                    <Button Grid.Column="2" Grid.Row="0" Height="Auto" Content="напомнить" Background="Pink" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_RemindLater_Click"/>
+                    <Grid Grid.Column="0" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="1" Grid.Row="1" Height="2" Background="White"/>
+                    <Grid Grid.Column="2" Grid.Row="1" Height="2" Background="White"/>
+                </Grid>
+                <Grid x:Name="Grid_BannerUserTests" Background="Yellow" Height="Auto" Width="{Binding Path=ActualWidth, ElementName=MainGrid}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="8*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border BorderThickness="1">
+                        <Border.BorderBrush>
+                            <SolidColorBrush Color="#FFDC3B21"/>
+                        </Border.BorderBrush>
+                        <TextBlock x:Name="TB_BannerUserTests" Grid.Column="0" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic">
+                            <TextBlock.Inlines>
+                                <Run Text="Внимание! Есть "/>
+                                <Run FontWeight="Bold" Text="назначенные тесты"/>
+                                <Run Text=" ! В количестве "/>
+                                <Run x:Name="R_AmountTests_TB_BannerUsersTests" FontWeight="Bold" Text="0"/>
+                                <Run Text=" шт."/>
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                    </Border>
+                    <Button x:Name="Button_GoToTests" Grid.Column="1" Height="Auto" Content="перейти" Background="LawnGreen" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_GoToTests_Click"/>
+                    <Button Grid.Column="2" Height="Auto" Content="напомнить" Background="Pink" FontSize="11" FontStyle="Italic" BorderThickness="0" Click="Button_RemindLater_Click"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <Button x:Name="BT_CallBack" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Width="60" Height="60" Margin="0,0,8,8" BorderThickness="0" MouseEnter="BT_CallBack_MouseEnter"
+                MouseLeave="BT_CallBack_MouseLeave" Click="BT_CallBack_Click" Visibility="Collapsed">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="60" Height="60">
+                <Image x:Name="CallBack_Circle" Source="Images/1Circle_72.png" Width="60" Height="60" Opacity="0.6"/>
+                <Image x:Name="CallBack_Letter" Source="Images/1Letter_72.png" Width="60" Height="60" Opacity="0.6">
+                    <Image.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1" CenterX="30" CenterY="30"/>
+                    </Image.RenderTransform>
+                </Image>
+            </Grid>
+        </Button>
+
+        <Grid x:Name="Grid_CallbackForm" Grid.Row="0" Grid.RowSpan="4" Height="400" Width="327" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,5,7" Visibility="Collapsed">
+            <MyCont:CallbackControl/>
+        </Grid>
+
+        <TextBlock Grid.Row="3" Text=" " Style="{StaticResource TB_StatusStyle}" x:Name="TB_Status"/>
+    </Grid>
+</Window>

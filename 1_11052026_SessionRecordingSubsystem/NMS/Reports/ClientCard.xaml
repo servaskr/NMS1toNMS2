@@ -1,0 +1,281 @@
+﻿<Window x:Class="NMS.Reports.ClientCard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NMS.Reports"
+        mc:Ignorable="d" Loaded="RepoClientCard_Loaded"
+        Title="Карта клиента (стр. 1)" Width="800" Height="600" Icon="/NMS;component/Images/Rules-50.png" WindowStartupLocation="CenterScreen">
+    <Border Background="White">
+        <Border.Resources>
+            <Style x:Key="TBoxCur" BasedOn="{StaticResource ResourceKey=TBlock}" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="Black"/>
+            </Style>
+        </Border.Resources>
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Печать" Margin="0,0,20,0" x:Name="HB_Print" Click="HB_Print_Click"/>
+                <Button Content=" Страница 2 " HorizontalAlignment="Center" x:Name="HB_Page2" Click="HB_Page2_Click"/>
+            </StackPanel>
+
+            <Grid Background="White" x:Name="CardPage1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="20"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="1" Grid.Row="1" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="15,5,15,0">
+                        <TextBlock Text="Дорогой посетитель!" Style="{StaticResource TBoxCur}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5" FontSize="14"/>
+                        <TextBlock x:Name="TB_B2" Text="Демонстрационный центр NovuMedical дарит Вам 25 посещений на оздоравливающем оборудовании NovuMedical" Style="{StaticResource TBoxCur}" HorizontalAlignment="Center" />
+                        <TextBlock Text="сроком от _________________ до _______________" Style="{StaticResource TBoxCur}" x:Name="TB_Period" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <TextBlock Text="Для возможности продления сроков посещения обратитесь к специалистам Демонстрационного центра." Style="{StaticResource TBoxCur}" HorizontalAlignment="Center" TextAlignment="Center" FontStyle="Italic" FontSize="12" Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Text="Посещения по предварительной записи на время :" Style="{StaticResource TBoxCur}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+
+                    <ListBox Grid.Row="2" HorizontalAlignment="Center" BorderThickness="0" ItemsSource="{Binding}" FontWeight="Bold" x:Name="ListGrafic">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Seans}" Style="{StaticResource TBoxCur}"/>
+                                    <TextBlock Text=". " Style="{StaticResource TBoxCur}"/>
+                                    <TextBlock Text="{Binding TimeStart}" Style="{StaticResource TBoxCur}"/>
+                                    <TextBlock Text=" - " Style="{StaticResource TBoxCur}"/>
+                                    <TextBlock Text="{Binding TimeEnd}" Style="{StaticResource TBoxCur}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Grid.Row="3" Text="Время и график работы Демонстрационного центра" Style="{StaticResource TBlock}" FontSize="11" HorizontalAlignment="Center"/>
+
+                    <Grid Grid.Row="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
+                            <TextBlock Text=" с: " />
+                            <TextBlock Text="" x:Name="TB_DayStart" Style="{StaticResource TBoxCur}" FontWeight="Bold"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
+                            <TextBlock Text=" до: " />
+                            <TextBlock Text="" x:Name="TB_DayEnd" Style="{StaticResource TBoxCur}" FontWeight="Bold"/>
+                        </StackPanel>
+                        
+                        <TextBlock Grid.Column="1" Text="Пн" Style="{StaticResource TBlock}" HorizontalAlignment="Center"/>
+                        <CheckBox Grid.Column="1" Grid.Row="1" IsChecked="{Binding Day1}" HorizontalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="2" Text="Вт" Style="{StaticResource TBlock}" HorizontalAlignment="Center"/>
+                        <CheckBox Grid.Column="2" Grid.Row="1" IsChecked="{Binding Day2}" HorizontalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="3" Text="Ср" Style="{StaticResource TBlock}" HorizontalAlignment="Center"/>
+                        <CheckBox Grid.Column="3" Grid.Row="1" IsChecked="{Binding Day3}" HorizontalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="4" Text="Чт" Style="{StaticResource TBlock}" HorizontalAlignment="Center"/>
+                        <CheckBox Grid.Column="4" Grid.Row="1" IsChecked="{Binding Day4}" HorizontalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="5" Text="Пн" Style="{StaticResource TBlock}" HorizontalAlignment="Center"/>
+                        <CheckBox Grid.Column="5" Grid.Row="1" IsChecked="{Binding Day5}" HorizontalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="6" Text="Сб" Style="{StaticResource TBlock}" HorizontalAlignment="Center"/>
+                        <CheckBox Grid.Column="6" Grid.Row="1" IsChecked="{Binding Day6}" HorizontalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="7" Text="Вс" Style="{StaticResource TBlock}" HorizontalAlignment="Center"/>
+                        <CheckBox Grid.Column="7" Grid.Row="1" IsChecked="{Binding Day7}" HorizontalAlignment="Center"/>
+
+                    </Grid>
+
+                    <Grid Grid.Row="5" x:Name="GridCheckin" Margin="0,20,15,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.ColumnSpan="5" Text="Дата следующей проверки" Style="{StaticResource TBlock}" FontWeight="Bold" FontSize="15" HorizontalAlignment="Center"/>
+
+                        <Border Grid.Column="0" Grid.Row="1" Height="22" BorderBrush="DimGray" BorderThickness="0.8" Margin="1">
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text=" 1 " FontSize="10" Foreground="Gray" Margin="-2"/>
+                        </Border>
+
+                        <Border Grid.Column="1" Grid.Row="1" Height="22" BorderBrush="DimGray" BorderThickness="0.8" Margin="1">
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text=" 2 " FontSize="10" Foreground="Gray" Margin="-2"/>
+                        </Border>
+
+                        <Border Grid.Column="2" Grid.Row="1" Height="22" BorderBrush="DimGray" BorderThickness="0.8" Margin="1">
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text=" 3 " FontSize="10" Foreground="Gray" Margin="-2"/>
+                        </Border>
+
+                        <Border Grid.Column="3" Grid.Row="1" Height="22" BorderBrush="DimGray" BorderThickness="0.8" Margin="1">
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text=" 4 " FontSize="10" Foreground="Gray" Margin="-2"/>
+                        </Border>
+
+                        <Border Grid.Column="4" Grid.Row="1" Height="22" BorderBrush="DimGray" BorderThickness="0.8" Margin="1">
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text=" 5 " FontSize="10" Foreground="Gray" Margin="-2"/>
+                        </Border>
+
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Column="2" Grid.Row="1" x:Name="GridClient" DataContext="{Binding}" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" BorderThickness="0,0,0,2" BorderBrush="{StaticResource AppMenuBackGround}">
+                        <TextBlock Text="{Binding SiteOrg}" Style="{StaticResource TBlock}" HorizontalAlignment="Center" FontSize="14"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Image Source="/NMS;component/Images/flower.png" Height="40" Margin="3"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Text="ДЕМОНСТРАЦИОННЫЙ ЦЕНТР" Style="{StaticResource TBoxCur}" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="NovuMedical" x:Name="TB_CardTitle" Style="{StaticResource TBoxCur}" FontSize="18" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding AdressOrg, StringFormat='Адрес: {0}'}" HorizontalAlignment="Center" Style="{StaticResource TBoxCur}" Foreground="DimGray"/>
+                        <TextBlock Text="{Binding TelOrg, StringFormat='Телефон: {0}'}" HorizontalAlignment="Center" Style="{StaticResource TBoxCur}" TextWrapping="Wrap" MaxWidth="270" Foreground="DimGray"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="4" Margin="0,20,0,5">
+                        <TextBlock x:Name="TB_ClientFam" Style="{StaticResource TBoxCur}" FontSize="24" TextWrapping="Wrap" HorizontalAlignment="Center" FontWeight="Bold" />
+                        <TextBlock Style="{StaticResource TBoxCur}" FontSize="24" x:Name="TB_ClientName" TextWrapping="Wrap" HorizontalAlignment="Center" FontWeight="Bold" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="6" Height="85">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="20*"/>
+                            <ColumnDefinition Width="10*"/>
+                        </Grid.ColumnDefinitions>
+                        <!--<StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="PanelSCode">
+                            <StackPanel.Resources>
+                            <Style x:Key="S" TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="40"/>
+                                <Setter Property="FontFamily" Value="/NMS;component/#Code39"/>
+                                <Setter Property="Padding" Value="1,0,3,0"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <StackPanel Orientation="Horizontal" >
+                            <TextBlock Text="@" Style="{StaticResource S}" Visibility="Collapsed"/>
+                            <TextBlock Text="A" Style="{StaticResource S}" Visibility="Collapsed"/>
+                            <TextBlock Text="{Binding T0}" Style="{StaticResource S}" x:Name="t0"/>
+                            <TextBlock Text="{Binding T1}" Style="{StaticResource S}" x:Name="t1"/>
+                            <TextBlock Text="{Binding T2}" Style="{StaticResource S}" x:Name="t2"/>
+                            <TextBlock Text="{Binding T3}" Style="{StaticResource S}" x:Name="t3"/>
+                            <TextBlock Text="{Binding T4}" Style="{StaticResource S}" x:Name="t4"/>
+                            <TextBlock Text="{Binding T5}" Style="{StaticResource S}" x:Name="t5"/>
+                            <TextBlock Text="{Binding T6}" Style="{StaticResource S}" x:Name="t6"/>
+                            <TextBlock Text="{Binding T7}" Style="{StaticResource S}" x:Name="t7"/>
+                            <TextBlock Text="{Binding T8}" Style="{StaticResource S}" x:Name="t8"/>
+                            <TextBlock Text="{Binding T9}" Style="{StaticResource S}" x:Name="t9"/>
+                            <TextBlock Text="{Binding T10}" Style="{StaticResource S}" x:Name="t10"/>
+                            <TextBlock Text="{Binding T11}" Style="{StaticResource S}" x:Name="t11"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TB_Code" Text="{Binding ClientNum}" FontSize="9"/>
+                    </StackPanel>-->
+                        <Border Grid.Column="0">
+                            <Image Source="{Binding}" x:Name="Barcode" Height="70" Width="190" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                        </Border>
+                        <Border Grid.Column="1" Width="85" HorizontalAlignment="Center">
+                            <Image Source="{Binding}" x:Name="QRCode"/>
+                        </Border>
+                    </Grid>
+
+                    <StackPanel Grid.Row="5" HorizontalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <TextBlock Text="{Binding Path=DTBirth, StringFormat='Дата рождения: dd.MM.yyyy'}" Style="{StaticResource TBoxCur}" />
+                            <TextBlock Text="{Binding Path=Age,StringFormat=' ({0})'}" Style="{StaticResource TBoxCur}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Path=Phones, StringFormat='Телефон: {0}'}" Style="{StaticResource TBoxCur}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding DateReg, StringFormat='Дата регистрации: dd.MM.yyyy'}" HorizontalAlignment="Center" Style="{StaticResource TBoxCur}"/>
+                        <TextBlock x:Name="TB_Constraint" HorizontalAlignment="Center" Style="{StaticResource TBoxCur}" Foreground="Red" FontWeight="Normal"/>
+                    </StackPanel>
+                    
+                    <Grid Grid.Row="7">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="18"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="5" x:Name="TB_B1" Text="Школа здоровья и долголетия NovuMedical 5/95" Style="{StaticResource TBoxCur}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/>
+                        
+                        <Border Grid.Column="0" Grid.Row="1" BorderBrush="DimGray" BorderThickness="0.6">
+                            <TextBlock Text=" Сессия 1 " Style="{StaticResource TBlock}" Foreground="DimGray"/>
+                        </Border>
+                        <Border Grid.Column="1" Grid.Row="1" BorderBrush="DimGray" BorderThickness="0.6">
+                            <TextBlock Text=" Сессия 2 " Style="{StaticResource TBlock}" Foreground="DimGray"/>
+                        </Border>
+                        <Border Grid.Column="2" Grid.Row="1" BorderBrush="DimGray" BorderThickness="0.6">
+                            <TextBlock Text=" Сессия 3 " Style="{StaticResource TBlock}" Foreground="DimGray"/>
+                        </Border>
+                        <Border Grid.Column="3" Grid.Row="1" BorderBrush="DimGray" BorderThickness="0.6">
+                            <TextBlock Text=" Сессия 4 " Style="{StaticResource TBlock}" Foreground="DimGray"/>
+                        </Border>
+                        <Border Grid.Column="4" Grid.Row="1" BorderBrush="DimGray" BorderThickness="0.6">
+                            <TextBlock Text=" Сессия 5 " Style="{StaticResource TBlock}" Foreground="DimGray"/>
+                        </Border>
+                        <Border Grid.Column="0" Grid.Row="2" BorderBrush="DimGray" BorderThickness="0.6"/>
+                        <Border Grid.Column="1" Grid.Row="2" BorderBrush="DimGray" BorderThickness="0.6"/>
+                        <Border Grid.Column="2" Grid.Row="2" BorderBrush="DimGray" BorderThickness="0.6"/>
+                        <Border Grid.Column="3" Grid.Row="2" BorderBrush="DimGray" BorderThickness="0.6"/>
+                        <Border Grid.Column="4" Grid.Row="2" BorderBrush="DimGray" BorderThickness="0.6"/>
+                    </Grid>
+
+                </Grid>
+
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
